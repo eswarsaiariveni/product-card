@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aero Swift | Velora Product Card</title>
+
+  <!-- Fonts: Archivo (display) + Inter (UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- Icon sprite (Lucide icons, MIT licence) -->
+  <svg class="icons" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+    <symbol id="bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></symbol>
+    <symbol id="star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></symbol>
+    <symbol id="ruler" viewBox="0 0 24 24"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+  </svg>
+
+  <main class="scene">
+    <article class="card">
+
+      <!-- Left: product gallery -->
+      <section class="stage" aria-label="Product gallery">
+        <div class="brand">
+          <svg viewBox="0 0 40 24"><path d="M0 2h9l5 11L24 2h6L13 23zm17 21L34 2h6L23 23Z"/></svg>
+          VELORA
+        </div>
+
+        <button class="glass zoom" aria-label="Enlarge photo">
+          <svg><use href="#expand"/></svg>
+        </button>
+
+        <div class="art" data-view="0">
+          <strong aria-hidden="true">AERO</strong>
+          <div class="shadow"></div>
+          <img src="shoe.webp" alt="Aero Swift running shoe" draggable="false">
+        </div>
+
+        <nav class="gallery-nav" aria-label="Product images">
+          <button class="glass prev" aria-label="Previous image"><svg><use href="#arrow"/></svg></button>
+          <div id="dots"></div>
+          <button class="glass next" aria-label="Next image"><svg><use href="#arrow"/></svg></button>
+        </nav>
+      </section>
+
+      <!-- Right: product details -->
+      <section class="details">
+        <header class="row">
+          <span class="category">Road running</span>
+          <button id="save" aria-label="Save to favorites" aria-pressed="false">
+            <svg><use href="#heart"/></svg>
+          </button>
+        </header>
+
+        <h1>Aero Swift</h1>
+
+        <div class="row">
+          <b class="price">$1599.00</b>
+          <div class="rating">
+            <span class="stars" aria-label="Rated 4.9 out of 5">
+              <svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg>
+            </span>
+            4.9 <small>(128)</small>
+          </div>
+        </div>
+
+        <hr>
+
+        <h2>Color <span id="color-name"></span></h2>
+        <div id="colors"></div>
+
+        <div class="row">
+          <h2>Select size <span>(US)</span></h2>
+          <button id="guide"><svg><use href="#ruler"/></svg>Size guide</button>
+        </div>
+        <div id="sizes"></div>
+
+        <div class="actions">
+          <button id="add"><svg><use href="#bag"/></svg>Add to bag</button>
+          <button id="open-bag" aria-label="View shopping bag">
+            <svg><use href="#bag"/></svg>
+            <b id="count">0</b>
+          </button>
+        </div>
+      </section>
+
+    </article>
+  </main>
+
+  <!-- Pop-up used for zoom, size guide and bag -->
+  <dialog aria-labelledby="dialog-title">
+    <form method="dialog" class="row">
+      <h2 id="dialog-title"></h2>
+      <button aria-label="Close"><svg><use href="#close"/></svg></button>
+    </form>
+    <div id="dialog-content"></div>
+  </dialog>
+
+  <!-- Toast message -->
+  <div class="toast" role="status"></div>
+
+</body>
+</html>
